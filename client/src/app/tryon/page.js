@@ -194,6 +194,16 @@ function TryOnContent() {
 
     const handleReset = () => { setCapturedFrame(null); setUploadedImage(null); resetAI(); stopCamera(); };
 
+    const handleDownload = () => {
+        if (!generatedImage) return;
+        const link = document.createElement('a');
+        link.href = generatedImage;
+        link.download = `tryon-${selectedProduct?.name?.replace(/\s+/g, '-').toLowerCase() || 'result'}.png`;
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+    };
+
     // Trigger AI Automatically with Strict Validation
     useEffect(() => {
         const photo = uploadedImage || capturedFrame;
@@ -323,7 +333,7 @@ function TryOnContent() {
                         <div style={styles.controls}>
                             {cameraActive && !capturedFrame && <button className="btn btn-primary btn-sm" onClick={handleSnapshot}>📸 Snap</button>}
                             {(capturedFrame || uploadedImage) && <button className="btn btn-secondary btn-sm" onClick={handleReset}>🔄 Reset</button>}
-                            {generatedImage && <button className="btn btn-primary btn-sm" onClick={() => window.open(generatedImage)}>📥 Download</button>}
+                            {generatedImage && <button className="btn btn-primary btn-sm" onClick={handleDownload}>📥 Download</button>}
                             {cameraActive && <button className="btn btn-danger btn-sm" onClick={stopCamera}>Cancel</button>}
                         </div>
                     )}
